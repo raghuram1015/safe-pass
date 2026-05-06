@@ -1,0 +1,66 @@
+{
+  "name": "Certification",
+  "type": "object",
+  "properties": {
+    "worker_id": {
+      "type": "string",
+      "description": "Reference to Worker entity ID"
+    },
+    "cert_name": {
+      "type": "string",
+      "description": "Certification name"
+    },
+    "cert_type": {
+      "type": "string",
+      "enum": [
+        "safety_training",
+        "equipment_license",
+        "health_clearance",
+        "hazmat",
+        "first_aid",
+        "fire_safety",
+        "working_at_height",
+        "confined_space"
+      ],
+      "description": "Type of certification"
+    },
+    "issuing_authority": {
+      "type": "string"
+    },
+    "issue_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "valid",
+        "expired",
+        "pending_review",
+        "rejected"
+      ],
+      "default": "pending_review"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "Uploaded certificate file URL"
+    },
+    "verified_by": {
+      "type": "string",
+      "description": "Admin who verified"
+    },
+    "verification_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "worker_id",
+    "cert_name",
+    "cert_type",
+    "expiry_date"
+  ]
+}

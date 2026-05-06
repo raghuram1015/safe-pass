@@ -1,0 +1,94 @@
+{
+  "name": "Worker",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Worker's full name"
+    },
+    "employee_id": {
+      "type": "string",
+      "description": "Unique employee identifier"
+    },
+    "email": {
+      "type": "string",
+      "description": "Worker's email"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "electrician",
+        "welder",
+        "crane_operator",
+        "scaffolder",
+        "general_laborer",
+        "safety_officer",
+        "site_manager"
+      ],
+      "description": "Worker's job role"
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "construction",
+        "electrical",
+        "mechanical",
+        "safety",
+        "management"
+      ],
+      "description": "Department"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Profile photo URL"
+    },
+    "access_status": {
+      "type": "string",
+      "enum": [
+        "green",
+        "red",
+        "pending"
+      ],
+      "default": "pending",
+      "description": "Site access status based on compliance"
+    },
+    "compliance_status": {
+      "type": "string",
+      "enum": [
+        "compliant",
+        "non_compliant",
+        "pending_review"
+      ],
+      "default": "pending_review"
+    },
+    "last_health_check": {
+      "type": "string",
+      "format": "date"
+    },
+    "site_location": {
+      "type": "string",
+      "description": "Current assigned site"
+    },
+    "emergency_contact_name": {
+      "type": "string"
+    },
+    "emergency_contact_phone": {
+      "type": "string"
+    },
+    "qr_code": {
+      "type": "string",
+      "description": "Unique QR code identifier"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "full_name",
+    "employee_id",
+    "role"
+  ]
+}

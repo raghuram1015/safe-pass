@@ -1,0 +1,66 @@
+{
+  "name": "HazardZone",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Zone name"
+    },
+    "zone_type": {
+      "type": "string",
+      "enum": [
+        "electrical",
+        "chemical",
+        "confined_space",
+        "heavy_machinery",
+        "fall_risk",
+        "radiation",
+        "excavation"
+      ],
+      "description": "Type of hazard"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "radius_meters": {
+      "type": "number",
+      "description": "Danger zone radius in meters"
+    },
+    "description": {
+      "type": "string"
+    },
+    "required_certifications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Certifications needed to enter zone"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "site_name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "zone_type",
+    "latitude",
+    "longitude"
+  ]
+}
